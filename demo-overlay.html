@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alt Text Overlay Demo - Alt Attribute Inspector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .demo-section h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .image-item {
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #f9f9f9;
+            position: relative;
+        }
+        .image-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+        }
+        .image-item p {
+            margin: 10px 0 0 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+        }
+        .overlay-info {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .overlay-info h3 {
+            color: #155724;
+            margin-top: 0;
+        }
+        .feature-list {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .feature-list h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .dynamic-content {
+            border: 2px dashed #007bff;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .overlay-preview {
+            background: #28a745;
+            color: white;
+            padding: 4px 8px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Alt Text Overlay Demo - Alt Attribute Inspector</h1>
+    
+    <div class="instructions">
+        <h3>🚀 How to Test the New Alt Text Overlays:</h3>
+        <ol>
+            <li><strong>Install the updated extension</strong> (reload from dist/ folder)</li>
+            <li><strong>Click the extension icon</strong> to highlight images with alt attributes</li>
+            <li><strong>Look for green overlays</strong> on top of each highlighted image</li>
+            <li><strong>Read the alt text directly</strong> without hovering</li>
+            <li><strong>Use the test buttons</strong> to add dynamic content and see real-time overlays</li>
+        </ol>
+    </div>
+
+    <div class="overlay-info">
+        <h3>✨ New Alt Text Overlay Features:</h3>
+        <ul>
+            <li><strong>Green overlays on top of images</strong> - No more hovering needed!</li>
+            <li><strong>White text on green background</strong> - Easy to read</li>
+            <li><strong>Real-time positioning</strong> - Overlays stay with images even when scrolling</li>
+            <li><strong>Automatic cleanup</strong> - Overlays are removed when highlights are turned off</li>
+            <li><strong>Dynamic content support</strong> - New images get overlays automatically</li>
+        </ul>
+    </div>
+
+    <div class="feature-list">
+        <h3>🔍 What You'll See:</h3>
+        <ul>
+            <li><strong>Green borders</strong> around images with alt attributes</li>
+            <li><strong>Green overlays on top</strong> showing the actual alt text</li>
+            <li><strong>Badge in top-right corner</strong> showing total count of images found</li>
+            <li><strong>Real-time updates</strong> as new content is added</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>📸 Images with Various Alt Text Styles</h2>
+        <p>These images will get green borders AND green overlays showing their alt text:</p>
+        
+        <div class="image-grid">
+            <div class="image-item">
+                <div class="overlay-preview">Company logo in blue with white text</div>
+                <img src="https://via.placeholder.com/250x180/007bff/ffffff?text=Logo" 
+                     alt="Company logo in blue with white text" 
+                     width="250" height="180">
+                <p>Standard alt attribute</p>
+            </div>
+            <div class="image-item">
+                <div class="overlay-preview">Product image showing a green product box</div>
+                <img src="https://via.placeholder.com/250x180/28a745/ffffff?text=Product" 
+                     aria-label="Product image showing a green product box" 
+                     width="250" height="180">
+                <p>Using aria-label instead of alt</p>
+            </div>
+            <div class="image-item">
+                <div class="overlay-preview">Team photo showing diverse group of professionals</div>
+                <img src="https://via.placeholder.com/250x180/dc3545/ffffff?text=Team" 
+                     title="Team photo showing diverse group of professionals" 
+                     width="250" height="180">
+                <p>Using title attribute</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔄 Dynamic Content Testing</h2>
+        <p>Use these buttons to test real-time overlay creation:</p>
+        
+        <button class="test-button" onclick="addDynamicImage()">Add Image with Alt Text</button>
+        <button class="test-button" onclick="addImageWithDelay()">Add Image with 3s Delay</button>
+        <button class="test-button" onclick="clearDynamicContent()">Clear Dynamic Content</button>
+        
+        <div id="dynamicContent" class="dynamic-content">
+            <p>Dynamic content will appear here when you click the buttons above.</p>
+            <p><strong>Expected behavior:</strong> New images should automatically get green borders and overlays!</p>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>📋 Expected Results</h2>
+        <p><strong>Initial Scan:</strong> Should find 3 images with alt attributes</p>
+        <p><strong>Visual Result:</strong> Each image gets:</p>
+        <ul>
+            <li>✅ Green border around the image</li>
+            <li>✅ Green overlay on top showing the alt text</li>
+            <li>✅ White text that's easy to read</li>
+        </ul>
+        <p><strong>Dynamic Content:</strong> New images should get overlays automatically</p>
+        <p><strong>Badge Count:</strong> Should update in real-time as new images are detected</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎨 Overlay Design Features</h2>
+        <ul>
+            <li><strong>Position:</strong> Fixed at the top of each image</strong></li>
+            <li><strong>Background:</strong> Green (#28a745) to match the border</li>
+            <li><strong>Text:</strong> White, bold, centered for maximum readability</li>
+            <li><strong>Size:</strong> Full width of the image, with rounded top corners</li>
+            <li><strong>Z-index:</strong> High enough to appear above other content</li>
+            <li><strong>Shadow:</strong> Subtle drop shadow for depth</li>
+        </ul>
+    </div>
+
+    <script>
+        let dynamicImageCounter = 1;
+        
+        function addDynamicImage() {
+            const container = document.getElementById('dynamicContent');
+            const imgElement = document.createElement('img');
+            imgElement.src = `https://via.placeholder.com/250x180/ffc107/000000?text=Dynamic+${dynamicImageCounter}`;
+            imgElement.alt = `Dynamically added image ${dynamicImageCounter} with descriptive alt text for testing the overlay functionality`;
+            imgElement.width = 250;
+            imgElement.height = 180;
+            imgElement.style.margin = '10px';
+            imgElement.style.borderRadius = '4px';
+            imgElement.style.display = 'block';
+            
+            container.appendChild(imgElement);
+            dynamicImageCounter++;
+        }
+        
+        function addImageWithDelay() {
+            setTimeout(() => {
+                const container = document.getElementById('dynamicContent');
+                const imgElement = document.createElement('img');
+                imgElement.src = `https://via.placeholder.com/250x180/6f42c1/ffffff?text=Delayed+${dynamicImageCounter}`;
+                imgElement.alt = `Image loaded after 3 second delay - ${dynamicImageCounter} - This tests the real-time overlay detection`;
+                imgElement.width = 250;
+                imgElement.height = 180;
+                imgElement.style.margin = '10px';
+                imgElement.style.borderRadius = '4px';
+                imgElement.style.display = 'block';
+                
+                container.appendChild(imgElement);
+                dynamicImageCounter++;
+            }, 3000);
+        }
+        
+        function clearDynamicContent() {
+            const container = document.getElementById('dynamicContent');
+            container.innerHTML = '<p>Dynamic content cleared. Click buttons above to add new images.</p><p><strong>Expected behavior:</strong> New images should automatically get green borders and overlays!</p>';
+            dynamicImageCounter = 1;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Alt Text Overlay demo page loaded');
+            console.log('Expected results: 3 images with alt attributes should get green borders AND overlays');
+            console.log('Use the test buttons to add dynamic content and test real-time overlay creation');
+        });
+    </script>
+</body>
+</html>

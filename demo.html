@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Page for Alt Attribute Inspector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .demo-section h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .image-item {
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+        .image-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .image-item p {
+            margin: 10px 0 0 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Demo Page for Alt Attribute Inspector</h1>
+    
+    <div class="instructions">
+        <h3>How to Test the Extension:</h3>
+        <ol>
+            <li>Install the Chrome extension (load unpacked from the dist/ folder)</li>
+            <li>Pin the extension to your toolbar</li>
+            <li>Click the extension icon</li>
+            <li>Click "Scan Current Page"</li>
+            <li>View the results showing images with alt attributes</li>
+        </ol>
+    </div>
+
+    <div class="demo-section">
+        <h2>Images with Good Alt Attributes</h2>
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/007bff/ffffff?text=Logo" 
+                     alt="Company logo in blue with white text" 
+                     width="200" height="150">
+                <p>Logo with descriptive alt text</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/28a745/ffffff?text=Product" 
+                     alt="Product image showing a green product box" 
+                     width="200" height="150">
+                <p>Product with descriptive alt text</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/dc3545/ffffff?text=Team" 
+                     alt="Team photo showing diverse group of professionals" 
+                     width="200" height="150">
+                <p>Team photo with descriptive alt text</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Images with Different Alt Text Styles</h2>
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/ffc107/000000?text=Icon" 
+                     alt="Information icon" 
+                     width="200" height="150">
+                <p>Simple, concise alt text</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/6f42c1/ffffff?text=Chart" 
+                     alt="Bar chart showing quarterly sales data with Q1 at 25%, Q2 at 35%, Q3 at 40%, and Q4 at 50%" 
+                     width="200" height="150">
+                <p>Detailed, descriptive alt text</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/17a2b8/ffffff?text=Map" 
+                     alt="Interactive map of downtown area" 
+                     width="200" height="150">
+                <p>Contextual alt text</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Images with Various Attributes</h2>
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/6c757d/ffffff?text=Avatar" 
+                     alt="User profile avatar" 
+                     title="Click to view profile"
+                     width="200" height="150">
+                <p>Image with alt, title, and dimensions</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/fd7e14/ffffff?text=Banner" 
+                     alt="Promotional banner for summer sale" 
+                     class="promo-banner"
+                     id="summer-sale-banner"
+                     width="200" height="150">
+                <p>Image with alt, class, and ID</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/e83e8c/ffffff?text=Gallery" 
+                     alt="Photo gallery thumbnail" 
+                     data-src="https://via.placeholder.com/400x300/e83e8c/ffffff?text=Large+Image"
+                     width="200" height="150">
+                <p>Image with alt and data attributes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Images Without Alt Attributes (Should Not Appear in Results)</h2>
+        <div class="image-grid">
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/6c757d/ffffff?text=No+Alt" 
+                     width="200" height="150">
+                <p>Image without alt attribute</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/6c757d/ffffff?text=Empty+Alt" 
+                     alt="" 
+                     width="200" height="150">
+                <p>Image with empty alt attribute</p>
+            </div>
+            <div class="image-item">
+                <img src="https://via.placeholder.com/200x150/6c757d/ffffff?text=Whitespace+Alt" 
+                     alt="   " 
+                     width="200" height="150">
+                <p>Image with whitespace-only alt attribute</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>Summary</h2>
+        <p>This demo page contains:</p>
+        <ul>
+            <li><strong>9 images with good alt attributes</strong> - These should appear in the extension results</li>
+            <li><strong>3 images without alt attributes</strong> - These should NOT appear in the extension results</li>
+            <li>Various alt text styles and lengths</li>
+            <li>Different image attributes (title, class, id, data-src)</li>
+        </ul>
+        <p>When you scan this page with the Alt Attribute Inspector extension, you should see exactly 9 images listed in the results.</p>
+    </div>
+
+    <script>
+        // Add some dynamic content to test with
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Demo page loaded with images for testing the Alt Attribute Inspector extension');
+            console.log('Expected results: 9 images with alt attributes should be found');
+        });
+    </script>
+</body>
+</html>

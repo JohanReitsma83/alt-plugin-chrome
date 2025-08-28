@@ -1,0 +1,46 @@
+Privacy Policy for Alt Attribute Inspector
+
+Last updated: [Current Date]
+
+1. INFORMATION WE COLLECT
+Alt Attribute Inspector does not collect, store, or transmit any personal information or user data. The extension operates entirely locally within your browser.
+
+2. HOW THE EXTENSION WORKS
+• The extension analyzes webpage content to identify images with alt attributes
+• All processing happens locally in your browser
+• No data is sent to external servers
+• No user behavior is tracked or recorded
+
+3. PERMISSIONS EXPLAINED
+• activeTab: Required to access the current webpage for image analysis
+• scripting: Required to inject highlighting functionality into web pages
+• tabs: Required to manage extension state across browser tabs
+
+4. DATA STORAGE
+• The extension stores no data on your device
+• No cookies or local storage are used
+• All highlighting state is temporary and cleared when tabs are closed
+
+5. THIRD-PARTY SERVICES
+• No third-party services are used
+• No analytics or tracking tools are implemented
+• No external APIs are called
+
+6. CHILDREN'S PRIVACY
+• This extension does not knowingly collect information from children under 13
+• The extension is designed for professional and educational use
+
+7. CHANGES TO THIS POLICY
+• We may update this privacy policy from time to time
+• Users will be notified of any material changes through the Chrome Web Store
+
+8. CONTACT INFORMATION
+• For questions about this privacy policy, contact us through the Chrome Web Store listing
+• No personal data is collected, so no data deletion requests are necessary
+
+9. COMPLIANCE
+• This extension complies with Chrome Web Store policies
+• No user data is collected or processed
+• The extension operates with full transparency
+
+Your privacy is important to us. Alt Attribute Inspector is designed to be completely private and secure, with no data collection or tracking of any kind.

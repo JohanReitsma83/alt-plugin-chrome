@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picture Element Demo - Alt Attribute Inspector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .demo-section h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .image-item {
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #f9f9f9;
+            position: relative;
+        }
+        .image-item picture {
+            display: block;
+            margin: 0 auto;
+        }
+        .image-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+        }
+        .image-item p {
+            margin: 10px 0 0 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+        }
+        .fix-info {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .fix-info h3 {
+            color: #155724;
+            margin-top: 0;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .dynamic-content {
+            border: 2px dashed #007bff;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .overlay-preview {
+            background: #28a745;
+            color: white;
+            padding: 4px 8px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .scroll-test {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f9f9f9;
+        }
+        .scroll-content {
+            height: 800px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Picture Element Demo - Alt Attribute Inspector</h1>
+    
+    <div class="instructions">
+        <h3>🚀 Testing Picture Element Overlays:</h3>
+        <ol>
+            <li><strong>Install the updated extension</strong> (reload from dist/ folder)</li>
+            <li><strong>Click the extension icon</strong> to highlight images with alt attributes</li>
+            <li><strong>Look for green overlays</strong> on top of each highlighted image</li>
+            <li><strong>Test scrolling and resizing</strong> - overlays should stay positioned correctly</li>
+            <li><strong>Check picture elements</strong> - they should now work properly!</li>
+        </ol>
+    </div>
+
+    <div class="fix-info">
+        <h3>🔧 What Was Fixed:</h3>
+        <ul>
+            <li><strong>Positioning issues</strong> - Overlays now use absolute positioning with scroll compensation</li>
+            <li><strong>Picture element support</strong> - Images inside &lt;picture&gt; tags now get proper overlays</li>
+            <li><strong>Scroll handling</strong> - Overlays reposition correctly when scrolling</li>
+            <li><strong>Resize handling</strong> - Overlays adjust when window is resized</li>
+            <li><strong>Better z-index</strong> - Ensures overlays appear above other content</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>📸 Picture Elements with Alt Attributes (Should Now Work!)</h2>
+        <p>These &lt;picture&gt; elements should now get green borders AND green overlays:</p>
+        
+        <div class="image-grid">
+            <div class="image-item">
+                <div class="overlay-preview">Escape Room - Vier meisjes werken aan een opdracht</div>
+                <picture class="featured-item__image">
+                    <source type="image/webp" srcset="https://via.placeholder.com/300x210/007bff/ffffff?text=Escape+Room+WebP">
+                    <img src="https://via.placeholder.com/300x210/007bff/ffffff?text=Escape+Room" 
+                         alt="Vier meisjes werken aan een opdracht voor de Escape Room Overijssel in de oude Statenzaal in Zwolle" 
+                         width="300" height="210" loading="lazy" decoding="async">
+                </picture>
+                <p>Picture element with WebP source and alt text</p>
+            </div>
+            <div class="image-item">
+                <div class="overlay-preview">Product showcase with multiple formats</div>
+                <picture class="product-image">
+                    <source type="image/webp" srcset="https://via.placeholder.com/300x210/28a745/ffffff?text=Product+WebP">
+                    <source type="image/jpeg" srcset="https://via.placeholder.com/300x210/28a745/ffffff?text=Product+JPEG">
+                    <img src="https://via.placeholder.com/300x210/28a745/ffffff?text=Product" 
+                         alt="Product showcase image with multiple format support including WebP and JPEG fallbacks" 
+                         width="300" height="210">
+                </picture>
+                <p>Picture element with multiple sources and alt text</p>
+            </div>
+            <div class="image-item">
+                <div class="overlay-preview">Team photo with responsive images</div>
+                <picture class="team-photo">
+                    <source media="(min-width: 800px)" srcset="https://via.placeholder.com/300x210/dc3545/ffffff?text=Team+Large">
+                    <source media="(min-width: 400px)" srcset="https://via.placeholder.com/300x210/dc3545/ffffff?text=Team+Medium">
+                    <img src="https://via.placeholder.com/300x210/dc3545/ffffff?text=Team+Small" 
+                         alt="Team photo showing diverse group of professionals in a modern office environment" 
+                         width="300" height="210">
+                </picture>
+                <p>Picture element with responsive sources and alt text</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔄 Dynamic Picture Elements</h2>
+        <p>Test adding new picture elements dynamically:</p>
+        
+        <button class="test-button" onclick="addDynamicPicture()">Add Picture Element</button>
+        <button class="test-button" onclick="addPictureWithDelay()">Add Picture with 2s Delay</button>
+        <button class="test-button" onclick="clearDynamicContent()">Clear Dynamic Content</button>
+        
+        <div id="dynamicContent" class="dynamic-content">
+            <p>Dynamic picture elements will appear here when you click the buttons above.</p>
+            <p><strong>Expected behavior:</strong> New picture elements should automatically get green borders and overlays!</p>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>📜 Scroll Test</h2>
+        <p>Scroll in this area to test overlay positioning during scroll:</p>
+        
+        <div class="scroll-test">
+            <div class="scroll-content">
+                <div class="image-item">
+                    <div class="overlay-preview">Scrollable image with alt text</div>
+                    <picture class="scrollable-image">
+                        <source type="image/webp" srcset="https://via.placeholder.com/300x210/ffc107/000000?text=Scrollable+WebP">
+                        <img src="https://via.placeholder.com/300x210/ffc107/000000?text=Scrollable" 
+                             alt="This image is inside a scrollable container to test overlay positioning during scroll events" 
+                             width="300" height="210">
+                    </picture>
+                    <p>Scroll up and down to test overlay positioning</p>
+                </div>
+                
+                <div style="height: 400px; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); display: flex; align-items: center; justify-content: center;">
+                    <p>Scrollable content area - the image above should maintain its overlay position</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>📋 Expected Results</h2>
+        <p><strong>Initial Scan:</strong> Should find 4 images with alt attributes (3 static + 1 scrollable)</p>
+        <p><strong>Visual Result:</strong> Each image gets:</p>
+        <ul>
+            <li>✅ Green border around the image</li>
+            <li>✅ Green overlay on top showing the alt text</li>
+            <li>✅ White text that's easy to read</li>
+            <li>✅ Proper positioning even inside &lt;picture&gt; elements</li>
+        </ul>
+        <p><strong>Dynamic Content:</strong> New picture elements should get overlays automatically</p>
+        <p><strong>Scroll Test:</strong> Overlays should stay positioned correctly during scrolling</p>
+    </div>
+
+    <script>
+        let dynamicPictureCounter = 1;
+        
+        function addDynamicPicture() {
+            const container = document.getElementById('dynamicContent');
+            const pictureElement = document.createElement('picture');
+            pictureElement.className = 'dynamic-picture';
+            
+            const sourceElement = document.createElement('source');
+            sourceElement.type = 'image/webp';
+            sourceElement.srcset = `https://via.placeholder.com/300x210/6f42c1/ffffff?text=Dynamic+${dynamicPictureCounter}+WebP`;
+            
+            const imgElement = document.createElement('img');
+            imgElement.src = `https://via.placeholder.com/300x210/6f42c1/ffffff?text=Dynamic+${dynamicPictureCounter}`;
+            imgElement.alt = `Dynamically added picture element ${dynamicPictureCounter} with descriptive alt text for testing the overlay functionality on picture elements`;
+            imgElement.width = 300;
+            imgElement.height = 210;
+            imgElement.style.borderRadius = '4px';
+            imgElement.style.display = 'block';
+            
+            pictureElement.appendChild(sourceElement);
+            pictureElement.appendChild(imgElement);
+            
+            container.appendChild(pictureElement);
+            dynamicPictureCounter++;
+        }
+        
+        function addPictureWithDelay() {
+            setTimeout(() => {
+                const container = document.getElementById('dynamicContent');
+                const pictureElement = document.createElement('picture');
+                pictureElement.className = 'delayed-picture';
+                
+                const sourceElement = document.createElement('source');
+                sourceElement.type = 'image/webp';
+                sourceElement.srcset = `https://via.placeholder.com/300x210/17a2b8/ffffff?text=Delayed+${dynamicPictureCounter}+WebP`;
+                
+                const imgElement = document.createElement('img');
+                imgElement.src = `https://via.placeholder.com/300x210/17a2b8/ffffff?text=Delayed+${dynamicPictureCounter}`;
+                imgElement.alt = `Picture element loaded after 2 second delay - ${dynamicPictureCounter} - This tests the real-time overlay detection on picture elements`;
+                imgElement.width = 300;
+                imgElement.height = 210;
+                imgElement.style.borderRadius = '4px';
+                imgElement.style.display = 'block';
+                
+                pictureElement.appendChild(sourceElement);
+                pictureElement.appendChild(imgElement);
+                
+                container.appendChild(pictureElement);
+                dynamicPictureCounter++;
+            }, 2000);
+        }
+        
+        function clearDynamicContent() {
+            const container = document.getElementById('dynamicContent');
+            container.innerHTML = '<p>Dynamic content cleared. Click buttons above to add new picture elements.</p><p><strong>Expected behavior:</strong> New picture elements should automatically get green borders and overlays!</p>';
+            dynamicPictureCounter = 1;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Picture Element demo page loaded');
+            console.log('Expected results: 4 images with alt attributes should get green borders AND overlays');
+            console.log('Picture elements should now work properly with the positioning fix!');
+            console.log('Use the test buttons to add dynamic content and test real-time overlay creation');
+        });
+    </script>
+</body>
+</html>
