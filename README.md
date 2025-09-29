@@ -24,12 +24,12 @@ A Chrome extension that helps you identify and inspect all images with filled al
 6. **Click "Load Unpacked"** and select the `dist/` folder
 7. **Pin the Extension** to your toolbar for easy access
 
-### Method 2: Quick Test (Pre-built)
-If you want to test immediately without building:
-1. The extension is already built in the `dist/` folder
-2. Follow steps 4-7 from Method 1 above
+### Method 2: Quick Test (If Pre-built)
+If the `dist/` folder exists and contains compiled files:
+1. Follow steps 4-7 from Method 1 above
+2. **Note**: Run `npm run build` first if `dist/` folder is missing
 
-### Method 2: Chrome Web Store (Future Release)
+### Method 3: Chrome Web Store (Future Release)
 
 The extension will be available on the Chrome Web Store once published.
 
@@ -72,14 +72,24 @@ The extension identifies images that have:
 
 ```
 alt-plugin-chrome/
-├── manifest.json          # Extension configuration
-├── background.js          # Background script for icon clicks
-├── content.js             # Content script for page interaction
-├── icons/                 # Extension icons
-│   ├── icon16.svg         # 16x16 icon
-│   ├── icon48.svg         # 48x48 icon
-│   └── icon128.svg        # 128x128 icon
-└── README.md              # This file
+├── src/                    # TypeScript source files
+│   ├── background.ts        # Background script
+│   └── content.ts          # Content script
+├── dist/                   # Compiled extension (generated)
+│   ├── background.js       # Compiled background script
+│   ├── content.js          # Compiled content script
+│   ├── manifest.json       # Extension configuration
+│   └── icons/              # Extension icons
+├── icons/                  # Source icons
+│   ├── icon16.png          # 16x16 icon
+│   ├── icon48.png          # 48x48 icon
+│   └── icon128.png         # 128x128 icon
+├── store-assets/           # Chrome Web Store assets
+├── build.js                # Main build script
+├── build-store.js          # Store packaging script
+├── manifest.json           # Source manifest
+├── tsconfig.json           # TypeScript configuration
+└── README.md               # This file
 ```
 
 ## Development
@@ -94,11 +104,20 @@ alt-plugin-chrome/
 - Adjust `manifest.json` for additional permissions or features
 
 ### Building
-The extension is written in TypeScript but compiled to JavaScript for Chrome compatibility. To modify the TypeScript files:
+The extension uses automated build scripts written in TypeScript. To build and develop:
 
-1. Install TypeScript: `npm install -g typescript`
-2. Compile: `tsc popup.ts --outDir . --target ES2020 --module ES2020`
-3. Update the manifest.json to reference the compiled JS files
+**Available Commands:**
+- `npm run build` - Compile TypeScript and prepare extension
+- `npm run dev` - Build and show success message
+- `npm run store` - Create Chrome Web Store package
+- `npm run clean` - Remove compiled files
+- `npm run clean:all` - Remove all generated files
+
+**Development Workflow:**
+1. Make changes to TypeScript files in `src/`
+2. Run `npm run build` to compile
+3. Reload extension in Chrome (`chrome://extensions/`)
+4. Test your changes
 
 ## Troubleshooting
 

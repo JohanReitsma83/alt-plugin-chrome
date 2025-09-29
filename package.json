@@ -13,9 +13,7 @@
     "clean:store": "rimraf store-ready",
     "clean:packages": "rimraf packages",
     "start": "npm run build && echo 'Build complete! Load the dist/ folder in Chrome.'",
-    "store": "node build-store.js",
-    "packages": "node build-crx.js",
-    "crx": "npm run store && npm run packages"
+    "store": "node build-store.js"
   },
   "keywords": [
     "chrome-extension",
