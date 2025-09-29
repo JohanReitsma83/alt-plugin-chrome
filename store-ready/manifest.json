@@ -5,8 +5,7 @@
   "description": "Inspect and display all images with filled alt attributes on web pages",
   "permissions": [
     "activeTab",
-    "scripting",
-    "tabs"
+    "scripting"
   ],
   "action": {
     "default_title": "Alt Attribute Inspector - Click to toggle highlights"

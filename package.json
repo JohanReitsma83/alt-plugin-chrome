@@ -10,7 +10,9 @@
     "dev": "npm run build && echo 'Extension built successfully. Load the dist/ folder in Chrome.'",
     "clean": "rimraf dist",
     "start": "npm run build && echo 'Build complete! Load the dist/ folder in Chrome.'",
-    "store": "node build-store.js"
+    "store": "node build-store.js",
+    "packages": "node build-crx.js",
+    "crx": "npm run store && npm run packages"
   },
   "keywords": [
     "chrome-extension",
